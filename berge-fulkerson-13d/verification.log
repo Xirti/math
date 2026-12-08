@@ -1,0 +1,333 @@
+Primary finite checks
+Running python -B certificates/verify_round121.py
+Verified 34 integer capacity certificates.
+Remaining maximal-row counts: {5: [1, 2, 3], 6: [1, 2, 3, 4], 7: [3, 4, 5], 8: [5], 9: [], 10: [], 11: []}
+Running python -B certificates/verify_round122.py
+Only pure profile (5, 3) remains after the six-row reconstruction.
+Mixed profiles ruled out by reconstruction: [(5, 1), (6, 2), (6, 3), (7, 4), (7, 5)]
+Running node certificates/round89-sixteen.cjs
+{"doublePort":true,"extraAt":0,"paired":3697920,"splice":3695376,"discarded":2352,"safe":192}
+{"doublePort":false,"extraAt":1,"paired":1088640,"splice":1086448,"discarded":1960,"safe":232}
+{"doublePort":false,"extraAt":2,"paired":1088640,"splice":1086448,"discarded":1960,"safe":232}
+{"doublePort":false,"extraAt":3,"paired":1088640,"splice":1086448,"discarded":1960,"safe":232}
+{"doublePort":false,"extraAt":4,"paired":1088640,"splice":1086448,"discarded":1960,"safe":232}
+
+{"doublePort":false,"extraAt":5,"paired":1088640,"splice":1085648,"discarded":2640,"safe":352}
+{"doublePort":false,"extraAt":6,"paired":1088640,"splice":1085648,"discarded":2640,"safe":352}
+{"doublePort":false,"extraAt":7,"paired":2147040,"splice":2145536,"discarded":1440,"safe":64}
+Running node rounds/berge-fulkerson-round-188-check.mjs
+{"a":0,"t":0,"d":1,"templates":1,"packed":0,"extraCount":0,"passCount":0,"weighted":0,"potential":0,"strict":0}
+{"a":0,"t":0,"d":2,"templates":4,"packed":0,"extraCount":0,"passCount":0,"weighted":0,"potential":0,"strict":0}
+{"a":0,"t":0,"d":3,"templates":13,"packed":0,"extraCount":0,"passCount":0,"weighted":0,"potential":0,"strict":0}
+{"a":0,"t":0,"d":4,"templates":42,"packed":0,"extraCount":0,"passCount":0,"weighted":0,"potential":0,"strict":0}
+{"a":0,"t":0,"d":5,"templates":129,"packed":16,"extraCount":7457617,"passCount":2843,"weighted":229,"potential":0,"strict":0}
+{"a":0,"t":1,"d":1,"templates":1,"packed":0,"extraCount":0,"passCount":0,"weighted":0,"potential":0,"strict":0}
+{"a":0,"t":1,"d":2,"templates":4,"packed":0,"extraCount":0,"passCount":0,"weighted":0,"potential":0,"strict":0}
+{"a":0,"t":1,"d":3,"templates":13,"packed":3,"extraCount":22642107,"passCount":172,"weighted":0,"potential":0,"strict":0}
+{"a":0,"t":1,"d":4,"templates":42,"packed":40,"extraCount":40708934,"passCount":17904,"weighted":3568,"potential":0,"strict":0}
+{"a":0,"t":2,"d":1,"templates":1,"packed":0,"extraCount":0,"passCount":0,"weighted":0,"potential":0,"strict":0}
+{"a":0,"t":2,"d":2,"templates":4,"packed":0,"extraCount":0,"passCount":0,"weighted":0,"potential":0,"strict":0}
+{"a":0,"t":2,"d":3,"templates":13,"packed":12,"extraCount":17161632,"passCount":8056,"weighted":64,"potential":0,"strict":0}
+{"a":1,"t":0,"d":1,"templates":4,"packed":0,"extraCount":0,"passCount":0,"weighted":0,"potential":0,"strict":0}
+{"a":1,"t":0,"d":2,"templates":25,"packed":0,"extraCount":0,"passCount":0,"weighted":0,"potential":0,"strict":0}
+{"a":1,"t":0,"d":3,"templates":128,"packed":0,"extraCount":0,"passCount":0,"weighted":0,"potential":0,"strict":0}
+{"a":1,"t":0,"d":4,"templates":588,"packed":31,"extraCount":1561496,"passCount":137,"weighted":2,"potential":0,"strict":0}
+{"a":1,"t":1,"d":1,"templates":4,"packed":0,"extraCount":0,"passCount":0,"weighted":0,"potential":0,"strict":0}
+{"a":1,"t":1,"d":2,"templates":25,"packed":2,"extraCount":1609122,"passCount":38,"weighted":18,"potential":0,"strict":0}
+{"a":1,"t":1,"d":3,"templates":128,"packed":106,"extraCount":9206750,"passCount":5842,"weighted":6780,"potential":0,"strict":0}
+{"a":1,"t":2,"d":1,"templates":4,"packed":0,"extraCount":0,"passCount":0,"weighted":0,"potential":0,"strict":0}
+{"a":1,"t":2,"d":2,"templates":25,"packed":23,"extraCount":1456176,"passCount":1904,"weighted":144,"potential":0,"strict":0}
+Running node rounds/berge-fulkerson-round-239-check-shore-menus.mjs
+[ 20791532, 8887680, 19066503 ]
+Exit code: 0
+
+Supporting checks
+Running node rounds/berge-fulkerson-round-219-check-double-tree.mjs
+┌─────────┬─────────────┬───────────┬────────────┐
+│ (index) │ completions │ separated │ switchable │
+├─────────┼─────────────┼───────────┼────────────┤
+│ 12      │ 60          │ 20        │ 40         │
+│ 14      │ 24          │ 8         │ 16         │
+└─────────┴─────────────┴───────────┴────────────┘
+Running node rounds/berge-fulkerson-round-221-check-omitted-paths.mjs
+{
+  "skeletons": 64,
+  "smallValid": 5482,
+  "weights": 42464,
+  "badWeights": 60,
+  "coverWeights": 60,
+  "covered": 60,
+  "misses": [],
+  "groups": {
+    "12/111": {
+      "weights": 18280,
+      "withCover": 32,
+      "separator": 8,
+      "switchByZeroCount": [
+        0,
+        24,
+        0,
+        0
+      ],
+      "miss": 0
+    },
+    "12/110": {
+      "weights": 7624,
+      "withCover": 4,
+      "separator": 4,
+      "switchByZeroCount": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "miss": 0
+    },
+    "14/111": {
+      "weights": 10644,
+      "withCover": 20,
+      "separator": 12,
+      "switchByZeroCount": [
+        0,
+        8,
+        0,
+        0
+      ],
+      "miss": 0
+    },
+    "14/110": {
+      "weights": 5916,
+      "withCover": 4,
+      "separator": 4,
+      "switchByZeroCount": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "miss": 0
+    }
+  }
+}
+Running node rounds/berge-fulkerson-round-221-check-full-paths.mjs
+┌─────────┬─────────┬──────────┬─────────┬────────┬────────────┬────────────┬──────────────┐
+│ (index) │ layouts │ supports │ weights │ class2 │ separators │ sixRowSets │ repeatedZero │
+├─────────┼─────────┼──────────┼─────────┼────────┼────────────┼────────────┼──────────────┤
+│ 10      │ 3       │ 12654    │ 36600   │ 6      │ 0          │ 6          │ 6            │
+│ 12      │ 55      │ 36514    │ 156948  │ 12     │ 0          │ 12         │ 12           │
+│ 14      │ 255     │ 6120     │ 39576   │ 4      │ 0          │ 0          │ 0            │
+└─────────┴─────────┴──────────┴─────────┴────────┴────────────┴────────────┴──────────────┘
+Running node rounds/berge-fulkerson-round-221-check-two-point-ear.mjs
+┌─────────┬──────────┬───────────────┬──────┬──────────────┬─────────────┐
+│ (index) │ supports │ separatedEars │ ears │ certificates │ oneExchange │
+├─────────┼──────────┼───────────────┼──────┼──────────────┼─────────────┤
+│ 12      │ 30756    │ 96            │ 56   │ 104          │ 104         │
+│ 14      │ 9888     │ 64            │ 24   │ 48           │ 48          │
+└─────────┴──────────┴───────────────┴──────┴──────────────┴─────────────┘
+Running node rounds/berge-fulkerson-round-221-check-two-point-ear.mjs --full
+┌─────────┬──────────┬───────────────┬───────────────┐
+│ (index) │ supports │ separatedSets │ remainingSets │
+├─────────┼──────────┼───────────────┼───────────────┤
+│ 12      │ 30756    │ 56            │ 0             │
+│ 14      │ 9888     │ 56            │ 0             │
+└─────────┴──────────┴───────────────┴───────────────┘
+Running node rounds/berge-fulkerson-round-224-check-four-graph-12.mjs
+
+{
+  highGraphs: 9,
+  ordinaryGraphs: [
+    1, 1, 4, 8, 12,
+    7, 3, 0, 0,  0
+  ],
+  generated: 29430,
+  strict: 17694
+}
+Running node rounds/berge-fulkerson-round-224-check-four-graph-14.mjs
+┌─────────┬───────────────────┬───────────┬───────────────┐
+│ (index) │ shape             │ generated │ noHeavySquare │
+├─────────┼───────────────────┼───────────┼───────────────┤
+│ 0       │ 'empty'           │ 10368     │ 5184          │
+│ 1       │ 'edge'            │ 1808      │ 1376          │
+│ 2       │ 'two-edge star'   │ 1513      │ 1126          │
+│ 3       │ 'three-edge star' │ 3258      │ 2235          │
+│ 4       │ 'triangle'        │ 2049      │ 1248          │
+└─────────┴───────────────────┴───────────┴───────────────┘
+Running node rounds/berge-fulkerson-round-226-check-bipartite-quotients.mjs
+[
+  {
+    "parts": [
+      2,
+      2,
+      2
+    ],
+    "hamilton": 352,
+    "unconditional": 812,
+    "conditional": 1235,
+    "nodes": 11681
+  },
+  {
+    "parts": [
+      2,
+      4
+    ],
+    "hamilton": 336,
+    "unconditional": 846,
+    "conditional": 1201,
+    "nodes": 3337
+  },
+  {
+    "parts": [
+      3,
+      3
+    ],
+    "hamilton": 300,
+    "unconditional": 861,
+    "conditional": 1186,
+    "nodes": 2422
+  },
+  {
+    "parts": [
+      6
+    ],
+    "hamilton": 335,
+    "unconditional": 863,
+    "conditional": 1184,
+    "nodes": 2126
+  }
+]
+Running node rounds/berge-fulkerson-round-226-check-triangle-free-quotients.mjs
+{
+  "counters": {
+    "profiles": 36,
+    "labelled": 455,
+    "cyclicSix": 455
+  },
+  "result": [
+    {
+      "parts": [
+        1
+      ],
+      "hamilton": 185,
+      "unconditional": 1287,
+      "conditional": 760,
+      "nodes": 2356
+    },
+    {
+      "parts": [
+        2
+      ],
+      "hamilton": 203,
+      "unconditional": 1147,
+      "conditional": 900,
+      "nodes": 2073
+    },
+    {
+      "parts": [
+        3
+      ],
+      "hamilton": 200,
+      "unconditional": 1167,
+      "conditional": 880,
+      "nodes": 2170
+    },
+    {
+      "parts": [
+        4
+      ],
+      "hamilton": 192,
+      "unconditional": 1211,
+      "conditional": 836,
+      "nodes": 1880
+    },
+    {
+      "parts": [
+        5
+      ],
+      "hamilton": 142,
+      "unconditional": 1315,
+      "conditional": 732,
+      "nodes": 2052
+    },
+    {
+      "parts": [
+        6
+      ],
+      "hamilton": 240,
+      "unconditional": 1096,
+      "conditional": 951,
+      "nodes": 4155
+    },
+    {
+      "parts": [
+        7
+      ],
+      "hamilton": 184,
+      "unconditional": 1115,
+      "conditional": 932,
+      "nodes": 3020
+    },
+    {
+      "parts": [
+        8
+      ],
+      "hamilton": 212,
+      "unconditional": 1108,
+      "conditional": 939,
+      "nodes": 2370
+    }
+  ]
+}
+Running node rounds/berge-fulkerson-round-226-check-triangle-quotients.mjs
+{
+  "quotients": 1342,
+  "conditional": 1003884,
+  "nodes": 1015750,
+  "minHamilton": 82,
+  "maxHamilton": 212,
+  "fallback": 26,
+  "perfectMatchingsTested": 26,
+  "fallbackQuotients": [
+    409,
+    534,
+    1174
+  ]
+}
+Running node rounds/berge-fulkerson-round-226-check-unsplit-quotients.mjs
+[
+  {
+    "family": "bipartite",
+    "quotients": 4,
+    "perfectMatchingsTested": 4
+  },
+  {
+    "family": "triangle-free nonbipartite",
+    "quotients": 8,
+    "perfectMatchingsTested": 8
+  },
+  {
+    "family": "triangle-bearing",
+    "quotients": 1342,
+    "perfectMatchingsTested": 1343
+  }
+]
+Exit code: 0
+
+Lean files
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Running lean -DwarningAsError=true lean/BergeFulkersonRound87.lean
+Running lean -DwarningAsError=true lean/BergeFulkersonRound89.lean
+Running lean -DwarningAsError=true lean/BergeFulkersonRound120.lean
+Running lean -DwarningAsError=true lean/BergeFulkersonRound121.lean
+Running lean -DwarningAsError=true lean/BergeFulkersonRound122.lean
+Running lean -DwarningAsError=true lean/BergeFulkersonRound219.lean
+Running lean -DwarningAsError=true lean/BergeFulkersonRound221.lean
+
+Running lean -DwarningAsError=true lean/BergeFulkersonRound223.lean
+Running lean -DwarningAsError=true lean/BergeFulkersonRound224.lean
+Running lean -DwarningAsError=true lean/BergeFulkersonRound226.lean
+Running lean -DwarningAsError=true lean/BergeFulkersonRound227.lean
+Running lean -DwarningAsError=true lean/BergeFulkersonRound233.lean
+Running lean -DwarningAsError=true lean/BergeFulkersonRound239.lean
+Running lean -DwarningAsError=true lean/BergeFulkersonRound240.lean
+Running lean -DwarningAsError=true lean/BergeFulkersonRound241.lean
+Exit code: 0
