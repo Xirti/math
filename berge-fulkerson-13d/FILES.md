@@ -6,8 +6,6 @@ Paths are relative to this folder.
 
 - [manuscripts/DOUBLE-COVERS-DRAFT.md](manuscripts/DOUBLE-COVERS-DRAFT.md)
 - [manuscripts/DOUBLE-COVERS-EN.md](manuscripts/DOUBLE-COVERS-EN.md)
-- [manuscripts/LOCAL_APPDATA_FONTCONFIG_CACHE/698e8de9c79e614b8d6a96b5ce9682e6-le64.cache-9](manuscripts/LOCAL_APPDATA_FONTCONFIG_CACHE/698e8de9c79e614b8d6a96b5ce9682e6-le64.cache-9)
-- [manuscripts/LOCAL_APPDATA_FONTCONFIG_CACHE/CACHEDIR.TAG](manuscripts/LOCAL_APPDATA_FONTCONFIG_CACHE/CACHEDIR.TAG)
 - [manuscripts/PROOF-DEPENDENCIES.md](manuscripts/PROOF-DEPENDENCIES.md)
 - [manuscripts/PROOF-SUPPLEMENT-EN.md](manuscripts/PROOF-SUPPLEMENT-EN.md)
 - [manuscripts/paper-en.tex](manuscripts/paper-en.tex)

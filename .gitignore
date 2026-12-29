@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+LOCAL_APPDATA_FONTCONFIG_CACHE/
+*.aux
+*.synctex.gz
+*.fls
+*.fdb_latexmk

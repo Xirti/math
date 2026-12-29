@@ -1,6 +1,16 @@
-# 十三维二倍分解与奇割判据 / Submission files
+# 正则多重图的完美匹配双覆盖
 
-本目录提供中英文论文及主要证明补充，供匿名审阅。各前置证明随附原始记录。论文包含十三维二倍分解和奇割充分条件两条定理。
+[返回研究目录](../README.md) · Perfect matching double covers in regular multigraphs
+
+本文研究广义 Berge–Fulkerson 猜想的两个充分条件，分别涉及完美匹配锥中维数至多为 13 的最小面和一个奇割判据。论文和补充保留匿名审阅版式。
+
+## 阅读顺序 / Reading guide
+
+1. 先读中英文论文中的定理 A 和定理 B，再按需查阅证明补充。
+2. 从[证明索引](PROOF-MAP.md)按维数、正则度或奇割情形定位原始推导和有限计算。原始记录保存在 [rounds](rounds/) 目录。
+3. 复算时先查[核验记录](VERIFICATION.md)，再按下方命令选择计算证书或 Lean 引理。Lean 复核覆盖选定的局部论证，未覆盖整篇论文。
+
+## 论文与材料 / Manuscripts and supporting files
 
 | 材料 | 文件 |
 | --- | --- |

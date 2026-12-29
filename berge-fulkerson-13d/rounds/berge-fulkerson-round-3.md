@@ -186,7 +186,7 @@
 
 ## 7. 定理级原创性排查
 
-补充核查比较了 Wang–Lin 的仿射九维 Fan–Raspaud 定理和 Grappe–Lacroix–Pisanu 的 IDP 与整数 Carathéodory 结果。作者 V2 的 Theorem 22 及 Corollaries 23、25 给所有 solid 图的整数 Carathéodory 性质及 solid 正则图的一重着色。下表保留早期 CORE 版编号。本文所用九维门槛对应面截面的**仿射八维**，且证明覆盖非 IDP 情形。 [作者 V2 §5](https://francescopisanu91.github.io/publications/strong_int_prop_pmp_V2.pdf#page=13) · [专题核查](../ORIGINALITY-AUDIT.md#4-九维二倍饱和的精确范围)
+补充核查比较了 Wang–Lin 的仿射九维 Fan–Raspaud 定理和 Grappe–Lacroix–Pisanu 的 IDP 与整数 Carathéodory 结果。作者 V2 的 Theorem 22 及 Corollaries 23、25 给所有 solid 图的整数 Carathéodory 性质及 solid 正则图的一重着色。下表保留早期 CORE 版编号。本文所用九维门槛对应面截面的**仿射八维**，且证明覆盖非 IDP 情形。 [作者 V2 §5](https://francescopisanu91.github.io/publications/strong_int_prop_pmp_V2.pdf#page=13) · 专题核查（原记录引用 `ORIGINALITY-AUDIT.md#4-九维二倍饱和的精确范围`，仓库未收录）
 
 下表区分已知定理、已有定理的直接延展和本轮独立证明。没有把未查到同一陈述当作优先权证明。
 

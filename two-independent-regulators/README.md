@@ -1,14 +1,16 @@
 # Two independent regulators in a genus-two pencil
 
+[Research index](../README.md) · [Read the manuscript (PDF)](two-regulators.pdf)
+
 **KeSuu — preliminary manuscript, 29 December 2026**
 
 This research and manuscript were developed with AI assistance. This edition has not been peer reviewed. It is a research draft and makes no claim of priority.
 
 ## Contents
 
-- `two-regulators.pdf` — six-page manuscript.
-- `two-regulators.tex` — complete LaTeX source, including references.
-- `verify_reductions.py` — standalone verification of the finite-field computations (Python 3.8+, standard library only).
+- [`two-regulators.pdf`](two-regulators.pdf) — six-page manuscript.
+- [`two-regulators.tex`](two-regulators.tex) — complete LaTeX source, including references.
+- [`verify_reductions.py`](verify_reductions.py) — standalone verification of the finite-field computations (Python 3.8+, standard library only).
 
 ## Main results and their scope
 

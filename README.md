@@ -1,24 +1,43 @@
-# Math
+# 数学研究手稿与计算验证
 
-## Two independent regulators in a genus-two pencil
+Research manuscripts and reproducible computations in graph theory and arithmetic geometry.
 
-This preliminary manuscript studies the independence of two real regulators for sufficiently large positive integer parameters in a family of genus-two curves.
+## 论文与报告
 
-- [Read the paper (PDF)](two-independent-regulators/two-regulators.pdf) · [LaTeX source](two-independent-regulators/two-regulators.tex)
-- [Scope and reproduction instructions](two-independent-regulators/README.md) · [Finite-field checks](two-independent-regulators/verify_reductions.py)
+| 研究问题 | 进展 | 阅读正文 |
+| --- | --- | --- |
+| [正则多重图的完美匹配双覆盖](berge-fulkerson-13d/) | 中英文手稿 · 两个充分条件 | [中文 PDF](berge-fulkerson-13d/output/pdf/paper-zh.pdf) · [English PDF](berge-fulkerson-13d/output/pdf/paper-en.pdf) |
+| [亏格二曲线族中的两个独立调节子](two-independent-regulators/) | 英文初稿 · 尚未同行评审 | [English PDF](two-independent-regulators/two-regulators.pdf) |
+| [等变 Tamagawa 数猜想](equivariant-tamagawa-number/) | 首轮研究 · 条件性结果与算例 | [中文报告 ETNC-001](equivariant-tamagawa-number/rounds/ETNC-001.md) |
 
-## Equivariant Tamagawa number conjecture
+## 结论与范围
 
-The first research report examines integral compatibility in cyclic group rings. It gives a test for C₉ and a conditional result for C₂. The report does not claim a proof of the general conjecture.
+### Perfect matching double covers in regular multigraphs
 
-- [等变 Tamagawa 数猜想首轮研究报告（ETNC-001）](equivariant-tamagawa-number/rounds/ETNC-001.md)
-- [研究范围与复现说明](equivariant-tamagawa-number/README.md) · [有限算术检查](equivariant-tamagawa-number/checks/check_round_001.py)
+广义 Berge–Fulkerson 猜想问，能否选出一组完美匹配，使每条边恰好出现两次。手稿给出两条充分条件，一条要求完美匹配锥中相应最小面的线性维数至多为 13，另一条使用奇割判据。一般情形超出本文范围。
 
-## Perfect matching double covers in regular multigraphs
+[中文证明补充](berge-fulkerson-13d/output/pdf/supplement-zh.pdf) · [English supplement](berge-fulkerson-13d/output/pdf/supplement-en.pdf) · [按维数查找证明](berge-fulkerson-13d/PROOF-MAP.md) · [核验记录](berge-fulkerson-13d/VERIFICATION.md)
 
-This submission contains the thirteen-dimensional perfect matching cone theorem and an odd-cut sufficient condition for an exact double cover in a regular multigraph.
+### Two independent regulators in a genus-two pencil
 
-- [English paper](berge-fulkerson-13d/output/pdf/paper-en.pdf) and [proof supplement](berge-fulkerson-13d/output/pdf/supplement-en.pdf)
-- [中文论文](berge-fulkerson-13d/output/pdf/paper-zh.pdf)和[证明补充](berge-fulkerson-13d/output/pdf/supplement-zh.pdf)
-- [Submission files and reproduction instructions](berge-fulkerson-13d/README.md)
-- [Proof and computation map](berge-fulkerson-13d/PROOF-MAP.md) and [verification record](berge-fulkerson-13d/VERIFICATION.md)
+初稿通过调节子矩阵行列式的渐近式，论证两个实调节子在充分大的正整数参数下线性无关。文中没有给出参数的有效下界，也未确定动机上同调的精确秩。
+
+[LaTeX 源码](two-independent-regulators/two-regulators.tex) · [有限域计算](two-independent-regulators/verify_reductions.py) · [编译说明与预期输出](two-independent-regulators/README.md)
+
+### Equivariant Tamagawa number conjecture
+
+逐个表示得到的首项信息，能否在同一个整群环上相容？首轮报告给出二阶循环群的条件性检测引理，并用九阶循环群的人工算例展示检测的局限。报告未证明一般猜想，也未给出算术反例。
+
+[已得结果与限制](equivariant-tamagawa-number/RESULTS.md) · [参考文献](equivariant-tamagawa-number/SOURCES.md) · [后续问题](equivariant-tamagawa-number/NEXT.md)
+
+## 快速复核
+
+在仓库根目录使用 Python 3.10 或更高版本运行以下命令，无需安装第三方包。
+
+```sh
+python berge-fulkerson-13d/verify.py --manifest-only
+python two-independent-regulators/verify_reductions.py
+python equivariant-tamagawa-number/checks/check_round_001.py
+```
+
+第一条命令核对图论项目的文件校验值，后两条分别复算有限域数据和有限群环算术。图论项目的[计算证书与 Lean 4 复核步骤](berge-fulkerson-13d/README.md)另列。各项检查只覆盖注明的部分，完整论证请参阅对应手稿。
