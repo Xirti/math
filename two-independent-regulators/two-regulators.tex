@@ -1,0 +1,427 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[letterpaper,left=1.12in,right=1.12in,top=.92in,bottom=.97in]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={Two independent regulators in a genus-two pencil},pdfauthor={KeSuu},pdfsubject={Preliminary research manuscript}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}\newcommand{\A}{\mathcal A}
+\newcommand{\HM}{H_{\mathcal M}}\newcommand{\std}{\mathrm{std}}
+\newcommand{\pp}{\mathbf p}\newcommand{\vv}{\mathbf v}
+\newcommand{\ud}{\,\mathrm d}\newcommand{\reg}{\operatorname{reg}}
+\newcommand{\End}{\operatorname{End}}\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\NS}{\operatorname{NS}}\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\CH}{\operatorname{CH}}
+\title{\bfseries Two independent regulators in a genus-two pencil}
+\author{KeSuu}
+\date{29 December 2026}
+\begin{document}
+\begin{center}
+{\Large\bfseries Two independent regulators in a genus-two pencil\par}
+\vspace{.55em}
+{\large KeSuu\par}
+\vspace{.35em}
+{\small Preliminary manuscript \textperiodcentered\ 29 December 2026}
+\end{center}
+\begin{abstract}
+A'Campo, Bekki and Horawa constructed two integral motivic classes on a
+genus-two pencil and expected them to be generically independent. We prove that
+their real regulators are independent at every sufficiently large positive
+integer parameter $t$. In the normalization of their explicit regulator
+matrix, its determinant is asymptotic to $12\pi^3(\log T)^5/T^3$, where
+$T=4t+1$. The proof isolates three annuli associated with degenerating
+branch points near $0$, $1$ and infinity. Functoriality of Scholl's integral
+motivic cohomology then implies that the rational Picard number of the
+Jacobian is one on these fibres. On two explicit arithmetic progressions,
+we further show that its geometric endomorphism ring is $\Z$. The argument
+does not establish a special-value formula.
+\end{abstract}
+
+\section{Introduction and main results}
+A'Campo, Bekki and Horawa \cite[\S1.9(2), p.~8]{ABH} consider the pencil
+\begin{equation}\label{curve}
+ C_t:\quad y^2+x(x-1)y=x(x-1)\bigl(x^3+t x^2-(t+1)x+1\bigr).
+\end{equation}
+When the equation is nonsingular, let $C_t$ denote its smooth projective
+model and put $J_t=\Jac(C_t)$. Let $P_0=(0,0)$, $P_1=(1,0)$ and $O$
+be the point at infinity. Completing the square with $Y=2y+x(x-1)$ and
+$T=4t+1$ yields
+\[
+ Y^2=f_T(x),\qquad
+ f_T(x)=T x^2(x-1)^2+4x(x-1)(x^3-x+1).
+\]
+For $a=0,1$ we have $\operatorname{div}(x-a)=2(P_a-O)$. Denote by
+$\xi_a$ the projection of the class $\alpha(P_a-O)$
+of \cite[\S4]{ABH} to the standard motive
+\[
+ M_t=M_{\std}(C_t)=\ker\bigl(\,\cup:\textstyle\bigwedge^2 h^1(C_t)
+                \longrightarrow\Q(-1)\bigr).
+\]
+This kernel is a rational Chow-motive summand, defined by the projector
+in \cite[\S3.5, pp.~18--19]{ABH}. We adopt their untwisted weight-two
+convention. Motivic cohomology has rational coefficients; \emph{integral}
+means integral over $\Z$ in Scholl's sense. Write $\rho_{\Q}$ and
+$\rho_{\overline{\Q}}$ for the rational and geometric Picard numbers.
+
+For $z=u+iv$, put $\ud A=\ud u\,\mathrm d v$ and
+$\vv(z)=(1,2\operatorname{Re}z,|z|^2)^{\mathsf t}$. Define
+\begin{equation}\label{matrix}
+ R_T=\int_{\C}\frac{\vv(z)}{|f_T(z)|}
+       \begin{pmatrix}\log|z|&\log|z-1|&1\end{pmatrix}\ud A.
+\end{equation}
+We use the row and column ordering, factor $2\operatorname{Re}z$, and
+ordinary Euclidean area measure of \cite[Thm.~5.5, p.~39]{ABH}. The
+leading constant depends on these choices and the displayed equation for $Y$.
+
+\begin{theorem}\label{main}
+For all sufficiently large real $T$, the curve is nonsingular.
+As $T\to+\infty$,
+\begin{equation}\label{det}
+ \det R_T=\frac{12\pi^3(\log T)^5}{T^3}
+          \left(1+O\!\left(\frac1{\log T}\right)\right).
+\end{equation}
+For every sufficiently large positive integer $t$, one has
+$\rho_{\Q}(J_t)=1$, and the classes $\xi_0,\xi_1$ in
+$\HM^3(M_t,\Q(2))_{\Z}$ have linearly independent real regulators.
+They are also linearly independent as rational motivic classes on the
+generic fibre over $\Q(t)$.
+\end{theorem}
+
+\begin{theorem}\label{geometric}
+If $t\in\Z$ satisfies either $t\equiv3\bmod 77$ or $t\equiv10\bmod21$,
+then $C_t$ is smooth and $\End_{\overline{\Q}}(J_t)=\Z$; in particular
+$J_t$ is absolutely simple and $\rho_{\overline{\Q}}(J_t)=1$.
+Each progression contains infinitely many geometrically nonisomorphic curves.
+\end{theorem}
+
+The construction of the classes, the integrality criterion and the
+regulator formula are due to \cite{ABH}, which also establishes its
+special-value prediction for certain modular curves and tests it
+numerically in other cases. Theorem~\ref{main} addresses the expectation
+in their \S1.9(2) by determining the leading asymptotic of the explicit
+matrix and applying the functoriality of integral motivic cohomology.
+The proof does not assume the special-value prediction of
+\cite[Thm.~5.5]{ABH}.
+
+\section{Asymptotic analysis of the regulator matrix}
+The finite roots separate into three groups as $T\to+\infty$. Rescaling
+near $0$ and $1$ gives, locally uniformly in $w$,
+\begin{equation}\label{innerlimits}
+ T f_T(w/T)\longrightarrow w(w-4),\qquad
+ T f_T(1+w/T)\longrightarrow w(w+4).
+\end{equation}
+The rescaling at infinity gives $T^{-5}f_T(Tw)\to w^4(1+4w)$. By
+Rouch\'e's theorem, each simple limiting root has exactly one nearby root
+for large $T$. The pairs near $0$ and $1$, together with the root near
+$-T/4$, account for all five finite roots, which are therefore distinct
+and simple. Infinity is the sixth branch point. This proves nonsingularity
+for large $T$. The singularities of \eqref{matrix}, including the
+logarithmic weights at $0$ and $1$, are locally integrable. For fixed $T$
+the integrands at infinity are $O(|z|^{-3}(1+\log|z|))$.
+
+Set $L=\log T$ and
+\[
+ \vv_0=(1,0,0)^{\mathsf t},\qquad
+ \vv_1=(1,2,1)^{\mathsf t},\qquad
+ \vv_\infty=(0,0,1)^{\mathsf t}.
+\]
+We shall establish the entrywise estimate
+\begin{align}
+ T R_T\diag(L^{-2},L^{-2},L^{-1})
+ &=\pi\bigl[-\vv_0+\vv_\infty,\ -\vv_1+\vv_\infty,\
+              2(\vv_0+\vv_1+\vv_\infty)\bigr]+O(L^{-1}).
+ \label{limit}
+\end{align}
+Fix $0<\delta<1/4$ and $R>3$, and choose $M$ sufficiently large,
+independently of $T$. For large $T$ the following annuli are disjoint:
+\[
+ \A_a:\ M/T\le |z-a|\le\delta\ \ (a=0,1),\qquad
+ \A_\infty:\ R\le |z|\le T/M .
+\]
+Factor $f_T(z)=Tz^2(z-1)^2(1+E)$, where
+$E=4(z^3-z+1)/(Tz(z-1))$. On $\A_a$, writing $r=|z-a|$, we have
+$E=O((Tr)^{-1})$ and $|E|\le1/2$ by the choice of $M$. Uniformly on
+this annulus,
+\begin{equation}\label{small}
+ \frac{T\vv(z)}{|f_T(z)|}
+ =r^{-2}\bigl(\vv_a+O(r+(Tr)^{-1})\bigr).
+\end{equation}
+Integration against the constant weight gives $2\pi L\vv_a+O(1)$,
+whereas integration against $\log r$ gives $-\pi L^2\vv_a+O(L)$.
+The logarithm associated with the other marked point is $O(r)$ and
+contributes $O(1)$. These error bounds follow from
+$\int_{M/T}^\delta(r+(Tr)^{-1})\ud r/r=O(1)$ and
+$|\log r|=O(L)$ on the annulus.
+
+On $\A_\infty$, with $r=|z|$, the error is $E=O(r/T)$ with $|E|\le1/2$,
+and
+\[
+ \frac{T\vv(z)}{|f_T(z)|}
+ =r^{-2}\bigl(\vv_\infty+O(r^{-1}+r/T)\bigr).
+\]
+Both logarithms equal $\log r+O(1/r)$, so the contributions are
+$\pi L^2\vv_\infty+O(L)$ for each logarithmic column and
+$2\pi L\vv_\infty+O(1)$ for the constant column. The error follows by
+integrating $r^{-1}+r/T$ against $\ud r/r$, with an additional factor
+$O(L)$ for the logarithmic weights.
+
+\paragraph{The complements of the annuli.}
+On $|z-a|\le M/T$ write $w=T(z-a)$ and $g_{a,T}(w)=T f_T(a+w/T)$.
+Then $T\ud A(z)/|f_T(z)|=\ud A(w)/|g_{a,T}(w)|$. In each of the
+two disjoint disks about the limiting roots in \eqref{innerlimits},
+$|g_{a,T}(w)|\ge c|w-w_i(T)|$ for its unique root $w_i(T)$:
+after division by the simple root factor, the remaining analytic factor
+converges uniformly on a smaller fixed disk to a nonvanishing function.
+On the compact complement the denominator is bounded away from zero.
+The root at $w=0$ is fixed, so $\int(1+|\log|w||)\ud A(w)/|w|$ there
+is finite. The root near $\pm4$ stays away from $0$.
+This region therefore contributes $O(1)$ to the constant column of
+$T R_T$ and $O(L)$ to each logarithmic column, since the singular logarithm is
+$\log|w|-L$ and $\vv(a+w/T)$ is bounded.
+
+On $|z|\ge T/M$ use $z=Tw$ and $h_T(w)=T^{-5}f_T(Tw)$. The vector-valued measure becomes $T^{-2}\vv(Tw)\ud A(w)/|h_T(w)|$ for $TR_T$.
+On $|w|\ge 1/M$ the sole possible singularity is the simple root near
+$-1/4$, to which the preceding uniform reciprocal-distance bound applies.
+For all large $|w|$, $|h_T(w)|\ge c|w|^5$ uniformly: its leading coefficient
+is $4$ and all other coefficients are uniformly bounded. The numerator has norm
+at most $C(1+|w|^2)$; the logs are bounded by $C+L+|\log|w||$.
+The resulting integrable tail gives the same respective $O(1)$ and $O(L)$ bounds.
+Finally, on the remaining bounded region outside the two fixed disks and
+inside $|z|\le R$, the denominator $|f_T|/T$ is bounded below. These estimates are uniform in the moving roots.
+
+Adding the contributions proves \eqref{limit}. Its limiting matrix,
+after division by $\pi$, is
+\[
+ \begin{pmatrix}-1&-1&4\\0&-2&4\\1&0&4\end{pmatrix},
+ \qquad \det=12.
+\]
+Taking determinants in \eqref{limit} now gives \eqref{det}.
+
+\section{Integral classes and the rational Picard number}
+Put $C=C_t$ and $S=C^2$. With the normalization of
+\cite[(4.1.1), Lem.~4.6]{ABH}, the class $\alpha(P_a-O)$ is represented
+by one half of the higher Chow cycle
+\[
+ (\Delta_C,x-a)-(\{P_a\}\times C,x-a)-(C\times\{O\},x-a),
+\]
+where on each curve $x-a$ is evaluated on its varying coordinate.
+Multiplication of the function by a rational constant changes the cycle
+by a decomposable class supported on the diagonal and coordinate fibres;
+its projection to $M_t$ is zero \cite[\S4.4]{ABH}.
+The integrality for integral $t$ is noted in \cite[\S1.9(2)]{ABH} and
+follows from their general criterion \cite[Thm.~4.15, Cor.~4.16]{ABH}.
+Indeed, the integral model \eqref{curve} is smooth along $P_0,P_1,O$
+in every residue characteristic. Along the affine sections the partial
+derivative in $x$ is a unit. At infinity the substitution $u=1/x$, $v=y/x^3$ gives
+\[
+ v^2+u(1-u)v=u(1-u)(1+tu-(t+1)u^2+u^3),
+\]
+with unit partial derivative in $u$ at the origin. Each geometric special
+fibre is irreducible: in odd characteristic its completed-square polynomial
+has odd degree five; in characteristic two the Artin--Schreier function
+$(x^3+t x^2-(t+1)x+1)/(x(x-1))$ has a simple pole. Thus all three
+sections lie in the smooth locus of the same component, and resolution
+away from this locus preserves the same-component property. The
+integrality criterion gives integral representatives modulo the stated
+decomposable classes, hence integral classes after projection.
+
+We next relate \eqref{matrix} to the real regulator without imposing a
+Picard-rank hypothesis. Write $U=\bigwedge^2h^1(C)$ and consider the
+space
+\[
+ W=H^{1,1}(U_\C)^{F_\infty=-1}.
+\]
+It has complex dimension three, with basis
+$\delta_{11},\delta_{12},\delta_{22}$ in \cite[\S\S3.8, 3.11]{ABH}
+attached to $dx/Y$ and $x\,dx/Y$. Here $F_\infty$ means the
+complex-linear extension of topological complex conjugation on Betti
+cohomology. Let $\lambda_\Delta$ denote integration over the diagonal on $W$. Its
+kernel is
+$H^{1,1}(M_{t,\C})^{F_\infty=-1}$, of dimension two: the mixed diagonal
+$p_1=\Delta_C-\{O\}\times C-C\times\{O\}$ has $p_1^2$ of degree $-4$,
+and the projector defining $M_t$ is self-transpose \cite[\S3.5]{ABH}.
+
+The two logarithmic columns of $R_T$, as functionals restricted to
+$\ker\lambda_\Delta$, are the two regulator pairings, up to fixed nonzero factors;
+its third column represents $\lambda_\Delta$ up to a nonzero factor. Indeed, a mixed
+form vanishes on both coordinate fibres. On the diagonal the three
+restrictions are respectively $2$, $4\operatorname{Re}x$, $2|x|^2$ times
+$dx\wedge d\bar x/|Y|^2$. The regulator of a higher Chow symbol pairs by
+integrating its logarithm against that form; summing over the two sheets
+gives \eqref{matrix} with a nonzero measure factor
+\cite[\S\S3.16--3.17, Prop.~5.4]{ABH}. Changing the integral lift adds a
+multiple of $\lambda_\Delta$, leaving its restriction to the kernel
+unchanged. This requires neither a Picard-rank hypothesis nor a
+conjectural description of motivic cohomology. Thus $\det R_T\ne0$
+is equivalent to independence of the two restricted functionals on
+$\ker\lambda_\Delta$, and in particular implies independence in real
+Deligne cohomology.
+
+\begin{lemma}\label{scholl}
+If $t\in\Z$, $C_t$ is nonsingular and $\det R_T\ne0$, then
+$\rho_\Q(J_t)=1$.
+\end{lemma}
+\begin{proof}
+Suppose $\rho_\Q(J_t)>1$. Rational N\'eron--Severi classes inject into
+Betti cohomology via the first Chern class on $\NS\otimes\Q$. Identify $H^2(J_t)=\bigwedge^2 H^1(J_t)$
+and $H^1(J_t)=H^1(C)$ by Abel--Jacobi. More explicitly, pullback along the
+sum of the two Abel maps $C^2\to J_t$, followed by mixed K\"unneth
+projection, sends $u\wedge v$ to $u\otimes v-v\otimes u$, an injection.
+These operations are defined by algebraic correspondences over $\Q$.
+The images of divisor classes have type $(1,1)$ and belong to the
+untwisted $F_\infty=-1$ eigenspace, since their twisted classes in
+$H^2(S,\Q(1))$ are invariant. The self-transpose projector $q$
+defining $M_t$ removes a one-dimensional summand. Consequently there
+is a rational divisor correspondence with nonzero projected class
+$d\in\ker\lambda_\Delta$.
+
+Intersection with this divisor followed by the trace defines a morphism
+of rational Chow motives $M_t\to\Q(-1)$. Scholl's functoriality theorem
+\cite[Thm.~1.1.6(i),(iii), preprint p.~4]{Scholl} sends each integral
+$\xi_a$ into
+\[
+ \HM^3(\Q(-1),\Q(2))_{\Z}
+ =\HM^1(\operatorname{Spec}\Q,\Q(1))_{\Z}
+ =\Z^\times\otimes\Q=0.
+\]
+Here the last identity uses the regular model $\operatorname{Spec}\Z$.
+Equivalently, the projective bundle formula on $\mathbb P^1_{\Z}$ gives
+$K_1(\mathbb P^1_{\Z})\otimes\Q=0$, and $\Q(-1)$ is a summand of
+$h(\mathbb P^1)$. Naturality of the real regulator with respect to
+cycle products and proper trace implies that its pairing with $d$
+vanishes for both $\xi_0$ and $\xi_1$. But the diagonal functional
+also vanishes on $d$, contrary to the assumed nonvanishing of
+$\det R_T$. The principal polarization gives $\rho_\Q(J_t)\ge1$.
+\end{proof}
+
+The integer-fibre assertion of Theorem~\ref{main} follows from
+\eqref{det} and Lemma~\ref{scholl}. To prove the generic assertion,
+spread the two higher Chow cycles and the projector $q$ over a nonempty
+smooth open of the parameter line. A rational relation over $\Q(t)$
+would hold after shrinking this open: a chain exhibiting the relation as
+a boundary in the higher Chow complex \cite{Bloch}, together with its
+finitely many faces, spreads to the family. After further shrinking,
+the supports in question are flat and have proper face intersections.
+Specialization to any remaining fibre preserves boundaries and commutes
+with the relative correspondences. The same relation would therefore
+hold on all such fibres, contradicting independence at sufficiently large
+positive integer parameters. This assertion is about rational motivic
+cohomology over $\Q(t)$, not integrality over $\Z[t]$.
+
+\section{Geometric endomorphisms via good reduction}
+The geometric assertion of Theorem~\ref{geometric} requires a separate
+argument, since Lemma~\ref{scholl} does not exclude additional divisors
+over extensions of $\Q$. The reductions used below are good: the
+discriminant
+\[
+ \operatorname{disc}_x(f_T)
+   =256(T^4+8T^3-80T^2-384T-5888);
+\]
+is nonzero at the indicated primes and residue classes. Write $N_i=\#C_t(\F_{p^i})$
+and put $s=p+1-N_1$, $b=(s^2+N_2-p^2-1)/2$. The Frobenius polynomial
+is $P(X)=X^4-sX^3+bX^2-psX+p^2$. The last two columns are
+$D=s^2-4(b-2p)$ and $N=(b+2p)^2-4ps^2$.
+\begin{center}
+\begin{tabular}{rrrrrr rr}
+\toprule
+$p$ & $t\bmod p$ & $N_1$ & $N_2$ & $s$ & $b$ & $D$ & $N$\\
+\midrule
+3  & 1 & 5  & 13  & $-1$ & 2 & 17 & 52\\
+7  & 3 & 7  & 61  & $1$  & 6 & 33 & 372\\
+11 & 3 & 15 & 117 & $-3$ & 2 & 89 & 180\\
+\bottomrule
+\end{tabular}
+\end{center}
+The point counts are obtained by summing the numbers of square roots
+of $f_T(x)$ over the relevant field and adding the point at infinity.
+For $\F_{p^2}$ we use $u+v\sqrt d$, with $d$ a nonsquare modulo $p$.
+The accompanying verification script enumerates these roots directly and
+checks smoothness by a polynomial gcd, independently of the displayed
+discriminant.
+
+Let $\pi$ be a root of $P$ and set $\beta=\pi+p/\pi$.
+Then $\beta^2-s\beta+b-2p=0$, so $F=\Q(\beta)=\Q(\sqrt D)$ is real
+quadratic. In each row both conjugates of $\beta$ have absolute value
+strictly less than $2\sqrt p$ (equivalently
+$|s|+\sqrt D<4\sqrt p$). Consequently $\delta=\beta^2-4p$ is totally
+negative, $W_p=F(\sqrt\delta)=\Q(\pi)$ is quartic and $P$ is irreducible.
+Moreover, $F$ is its unique quadratic subfield. Otherwise $W_p$ would
+be biquadratic, so $\delta=d_0u^2$ for some $d_0\in\Q^\times$ and
+$u\in F^\times$, forcing $N_{F/\Q}(\delta)=N$ to be a rational square.
+The tabulated norms rule this out.
+
+In all three cases $p\nmid b$, so $P$ has a $p$-adic unit root
+(its reduction has a nonzero root over $\overline{\F}_p$; all roots are
+integral). If $\Q(\pi^n)$ were proper for some $n>0$, it would be contained
+in $F$ and $\pi^n$ would be real. Since complex conjugation sends
+$\pi$ to $p/\pi$, this would give $\pi^{2n}=p^n$, impossible at a
+$p$-adic embedding where $\pi$ is a unit. Thus every $\pi^n$ still has
+degree four. On a four-dimensional rational $\ell$-adic Tate module
+($\ell\ne p$) the Frobenius power consequently has four distinct
+eigenvalues; its centralizer is the four-dimensional algebra it
+generates. Tate's theorem \cite{Tate} identifies the rational
+endomorphisms over $\F_{p^n}$, after tensoring with $\Q_\ell$, with that
+centralizer. Since they already contain $W_p$, their rational algebra is
+$W_p$. All geometric endomorphisms are defined over finite extensions,
+so the same holds over $\overline{\F}_p$.
+
+At a prime of good reduction, specialization embeds the
+characteristic-zero geometric endomorphism algebra into that of the
+reduction. Indeed, after a finite extension over which an endomorphism
+is defined, it extends to the abelian scheme; specialization preserves
+its action on the prime-to-$p$ Tate module, which is faithful.
+For $t\equiv3\bmod77$, take $p=7,11$; for $t\equiv10\bmod21$, take
+$p=3,7$. In either pair the two quartic fields have distinct unique
+quadratic subfields. No number field strictly larger than $\Q$ can
+embed into both. Thus $\End_{\overline{\Q}}(J_t)\otimes\Q=\Q$ and
+$\End_{\overline{\Q}}(J_t)=\Z$. Poincar\'e reducibility gives absolute
+simplicity, and the Rosati-invariant subspace of the endomorphism
+algebra identifies with the rationalized geometric N\'eron--Severi
+group, giving Picard number one.
+
+It remains to prove infinitude of geometric isomorphism classes.
+In addition to $0$ and $1$, the branch set contains $u_T\sim4/T$ and
+$v_T=1-4/T+o(1/T)$ by \eqref{innerlimits}. Their cross-ratio
+$u_T(v_T-1)/(v_T(u_T-1))$ is nonzero and tends to zero. Each fixed
+geometric genus-two isomorphism class has only finitely many cross-ratios
+of ordered branch quadruples. Thus each progression contains infinitely many geometric isomorphism
+classes, completing the proof of Theorem~\ref{geometric}.
+
+\paragraph{Scope of the results.}
+The two classes give a lower bound for motivic rank and the nonvanishing
+of an explicit regulator determinant. We do not obtain an effective
+threshold for $t$, an upper bound on the full integral motivic rank, or a
+lattice index. The comparison with $L''(M_t,1)$ is not established here.
+In particular the results do not constitute an integral equivariant
+Tamagawa number identity.
+
+\paragraph{Research and computational methodology.}
+AI research agents assisted in developing and reviewing the arguments,
+checking the finite computations, and preparing the exposition.
+The accompanying script independently reproduces the finite calculations;
+it does not verify the motivic or analytic proofs.
+This manuscript has not undergone peer review.
+
+\begin{thebibliography}{ABH}
+\bibitem[ABH]{ABH} L.~A'Campo, H.~Bekki and A.~Horawa,
+\emph{On a rank-two case of Beilinson's conjecture},
+\href{https://arxiv.org/abs/2612.03407v1}{arXiv:2612.03407v1} (2026).
+\bibitem[Bl]{Bloch} S.~Bloch,
+\href{https://doi.org/10.1016/0001-8708(86)90081-2}{\emph{Algebraic
+cycles and higher $K$-theory}}, Adv. Math. \textbf{61} (1986), 267--304.
+\bibitem[Sc]{Scholl} A.~J.~Scholl,
+\href{https://www.dpmms.cam.ac.uk/~ajs1005/preprints/k1.pdf}{\emph{Integral
+elements in $K$-theory and products of modular curves}}, in \emph{The
+Arithmetic and Geometry of Algebraic Cycles}, NATO Sci. Ser.~C
+\textbf{548}, Kluwer (2000), 467--489.
+\bibitem[Ta]{Tate} J.~Tate,
+\href{https://doi.org/10.1007/BF01404549}{\emph{Endomorphisms of abelian
+varieties over finite fields}}, Invent. Math. \textbf{2} (1966), 134--144.
+\end{thebibliography}
+\end{document}

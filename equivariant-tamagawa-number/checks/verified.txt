@@ -1,0 +1,10 @@
+Python 3.12.16
+C9: rational group-basis u^3=g^3; u*u#=1; restriction equals generator of C3.
+C9: actual integer inverse Fourier coefficients for 9 of 108 normalized phase tuples.
+Normalized sign tuples integral for elementary 2-group rank 1 : 2 of 2
+Normalized sign tuples integral for elementary 2-group rank 2 : 4 of 8
+F_2[T]/T^2: 2 units; 2 invisible; all invisible p-powers=1.
+F_3[T]/T^3: 18 units; 9 invisible; all invisible p-powers=1.
+F_2[T]/T^4: 8 units; 4 invisible; all invisible p-powers=1.
+F_3[T]/T^9: 13122 units; 729 invisible; all invisible p-powers=1.
+All finite assertions passed; no analytic or arithmetic ETNC identity was checked.
