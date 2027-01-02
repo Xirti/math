@@ -1,0 +1,357 @@
+% Standalone source for the private review draft, 2 January 2027.
+% Standard TeX Live build: pdflatex (twice). Bibliography is embedded.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1.08in,top=0.88in,bottom=0.91in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks,pdfauthor={KeSuu},pdftitle={Three colours suffice for prescribed degree parities in distance-hereditary graphs}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\W}{\F^2}
+\newcommand{\st}{\mathcal R}
+\newcommand{\U}{\mathsf U}
+\newcommand{\J}{\mathsf J}
+\newcommand{\Fj}{\mathsf F}
+\newcommand{\orb}[1]{\mathsf{#1}}
+\newcommand{\oddchi}{\chi_{\mathrm{odd}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\frenchspacing
+\raggedbottom
+\newcommand{\phead}[1]{\par\smallskip\noindent\textit{#1.}\ }
+\title{\vspace{-1.25em}Three colours suffice for prescribed degree parities\\in distance-hereditary graphs}
+\author{KeSuu}
+\date{\normalsize Working draft for review \textperiodcentered\ 2 January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let a parity in $\F$ be prescribed at every vertex of a finite simple graph.
+We prove that the vertices of a distance-hereditary graph can be partitioned
+into at most three classes so that the degree of each vertex in its own
+class has the prescribed parity, provided the prescriptions sum to zero
+on each connected component. This condition is necessary. In particular,
+every distance-hereditary graph with components of even order has odd
+chromatic number at most three in the sense of partitions into odd induced
+subgraphs. The known example $K_{2,2,2}$ shows that the bound is sharp.
+The proof encodes the colours as the three nonzero elements of $\F^2$.
+At each cut in a pendant-and-twin decomposition, the boundary conditions
+fall into just five orbits.
+\end{abstract}
+
+\section{The partition problem}
+All graphs are finite, simple and undirected. An \emph{odd induced subgraph}
+is an induced subgraph in which every vertex has odd degree. Write
+$\oddchi(G)$ for the least number of classes in a vertex partition of $G$
+into odd induced subgraphs, when such a partition exists. Adjacent vertices
+may have the same colour; their edges are precisely the ones counted
+within a colour class.
+
+Scott~\cite{Scott} showed that such a partition exists if and only if every
+connected component has even order. Belmonte and Sau~\cite[Corollary~1]{BS}
+proved the sharp bound of three for cographs. In their final section they
+asked for an upper bound on the larger class of distance-hereditary graphs;
+this class was also listed among the open cases by Belmonte, Harutyunyan,
+K\"ohler and Melissinos~\cite[Figure~1]{BHKM}. A graph is
+\emph{distance-hereditary} if distances in every connected induced
+subgraph agree with the corresponding distances in the original graph.
+We give a sharp uniform bound on this class. In fact we may prescribe the
+degree parity separately at each vertex.
+
+\begin{theorem}\label{thm:main}
+Let $G$ be a distance-hereditary graph, and let $\ell:V(G)\to\F$.
+There is a colouring $c:V(G)\to\{1,2,3\}$ such that
+\begin{equation}\label{eq:goal}
+ \bigl|\{u\in N_G(v):c(u)=c(v)\}\bigr|\equiv\ell(v)\pmod 2
+ \qquad(v\in V(G))
+\end{equation}
+if and only if $\sum_{v\in C}\ell(v)=0$ in $\F$ for each connected
+component $C$ of $G$. Colours may be unused.
+\end{theorem}
+
+\begin{corollary}\label{cor:odd}
+If every component of a distance-hereditary graph $G$ has even order, then
+$\oddchi(G)\leq3$. The bound is best possible even for connected graphs.
+\end{corollary}
+
+The upper bound follows from Theorem~\ref{thm:main} by taking $\ell\equiv1$.
+For sharpness, consider the earlier cograph example $K_{2,2,2}$ of Belmonte
+and Sau~\cite{BS}; it is distance-hereditary. In an odd induced subgraph
+of order $m$, the number $m$ is even. A vertex in a part from which $a$
+vertices were selected has degree $m-a$, so every nonempty part contributes
+an odd number of vertices, necessarily one. Thus every nonempty odd induced
+subgraph here consists of two vertices. Six vertices require at least three
+classes, and any perfect matching supplies three.
+
+The prescribed-parity formulation is not specific to this class.
+Gutin and Yeo's parity version of the perfect forest gives partitions
+with feasible prescribed parities when there is no limit on the number of
+classes~\cite{GY}. Liu~\cite{Liu} uses the same per-vertex prescription
+in studying the extremal number of classes as a function of the order of a
+general graph. Our bound is independent of the order. Related same-colour
+constraints occur in the complexity classification of Belmonte, Bravo,
+K\"ohler and M\"uller~\cite{BBKM}. None of our colourings is required to
+be proper. The \emph{proper} odd-neighbourhood colouring studied,
+for example, in~\cite{HKTB} requires some neighbour colour to occur oddly
+and is a different problem.
+
+\section{Encoding disagreement at a boundary}\label{sec:pieces}
+Set $\epsilon(v)=\deg_G(v)+\ell(v)$ in $\F$. Condition~\eqref{eq:goal}
+is equivalent to requiring an odd number of \emph{differently} coloured
+neighbours exactly at the vertices with $\epsilon(v)=1$. On every component
+$\sum_v\epsilon(v)=\sum_v\ell(v)$ by handshaking. Necessity in
+Theorem~\ref{thm:main} follows by summing the monochromatic degrees in a
+component: every monochromatic edge is counted twice. For sufficiency we
+fix a connected component and keep its target $\epsilon$ unchanged
+throughout the decomposition.
+
+Take the colour set to be $L=\F^2\setminus\{0\}$. For $x,y\in\F^2$, write
+$[x,y]$ for their determinant. If $x,y\in L$, then $[x,y]=1$ exactly
+when $x\ne y$. Thus a neighbour set can be summarised by its vector sum
+when only the parity of disagreement matters.
+
+\phead{Pieces}
+A piece is a graph $H$ with a nonempty distinguished set $X\subseteq V(H)$
+called its boundary. A leaf is one vertex, on the boundary. Given disjoint
+pieces $(H_1,X_1)$ and $(H_2,X_2)$, combine them by one of the following
+operations; all child edges are retained:
+\[
+\begin{array}{c@{\qquad}l@{\qquad}l}
+\toprule
+ \text{operation}&\text{edges added}&\text{new boundary}\\ \midrule
+ \U  &\text{none}&X_1\cup X_2\\
+ \J  &\text{all of }X_1\times X_2&X_1\cup X_2\\
+ \Fj &\text{all of }X_1\times X_2&X_1\\ \bottomrule
+\end{array}
+\]
+Here $X_1\times X_2$ denotes the edges between the two boundary sets.
+
+Every connected distance-hereditary graph has an expression made from these
+operations. Indeed, by Bandelt and Mulder~\cite{BM}, it can be built from
+a single vertex by adding a pendant vertex or a true or false twin. In the
+expression constructed so far, replace the leaf for a vertex $v$ by two
+leaves, one for $v$ and one for the new vertex. Joining them by $\U$ adds a
+false twin; joining them by $\J$ adds a true twin. In either case both
+leaves are exposed to all the same outside neighbours that $v$ had, since
+each higher operation keeps or discards the active set on their side as a
+whole. Joining the ordered pair by $\Fj$ retains only $v$ on the boundary,
+so the new vertex is adjacent only to $v$. This gives the required
+expression even when the old leaf had already ceased to be exposed at a
+higher node. In a connected expression with at least two vertices the root
+cannot be $\U$: the two nonempty child graphs would be disconnected from
+one another.
+
+\phead{Boundary states}
+For a fixed target on a piece $(H,X)$, let $\st(H,X)$ be the set of pairs
+$(T,s)\in\F^2\times\F^2$ for which there exist colours $d_v\in L$ satisfying
+\begin{equation}\label{eq:boundary}
+ T=\sum_{v\in X}d_v,\qquad
+ \left[d_v,\sum_{u\in N_H(v)}d_u+\mathbf 1_{\{v\in X\}}s\right]
+       =\epsilon(v)\quad(v\in V(H)).
+\end{equation}
+The vector $s$ represents the contribution of outside neighbours to
+each vertex of $X$; the equation imposes no external contribution at any
+other vertex. At the root we must obtain a pair with $s=0$.
+
+Write $\tau=\sum_{v\in V(H)}\epsilon(v)$. Summing~\eqref{eq:boundary}
+cancels each internal edge twice and gives $[T,s]=\tau$.
+Every invertible linear map on $\F^2$ preserves the determinant and
+permutes $L$, so $\st$ is a union of full orbits under the simultaneous
+action on $T$ and $s$. There are five:
+\[
+\begin{array}{c@{\quad}ccccc}
+ \toprule
+ \text{orbit}&\orb O&\orb A&\orb B&\orb C&\orb D\\ \midrule
+ (T,s)&(0,0)&(0,a)&(a,0)&(a,a)&(a,b)\\
+ {[T,s]}&0&0&0&0&1\\ \bottomrule
+\end{array}
+\qquad a,b\in L,\quad a\ne b .
+\]
+In particular, for an odd target sum the desired relation can contain only
+$\orb D$. An orbit being present means that \emph{every} pair of that type is
+available, which will allow the two child pieces to use the very same
+outside vector.
+
+\section{The five-orbit induction}\label{sec:induction}
+A relation has parity $\tau$ if all its pairs satisfy $[T,s]=\tau$.
+Call an orbit-closed relation of parity $\tau$ \emph{sufficient} if it
+contains $\orb D$ when $\tau=1$, and at least two of
+$\orb A,\orb B,\orb C$ when $\tau=0$. A leaf is sufficient: its vector $T$
+is its nonzero colour, so its relation is $\orb B\cup\orb C$ or $\orb D$,
+according to its target. We shall need a little more than sufficiency at
+an even root, because a relation containing just $\orb A$ and $\orb C$
+does not allow $s=0$. This is a real distinction: the disjoint union of two
+leaves with odd targets has even total target but cannot be coloured in
+isolation. A later join can supply the missing outside contribution.
+
+\begin{lemma}\label{lem:add}
+Suppose $\st_1,\st_2$ are sufficient orbit-closed relations with parities
+$\tau_1,\tau_2$. Their sum at a common outside vector,
+\[
+ \st_1\star\st_2=
+ \{(T_1+T_2,s):(T_1,s)\in\st_1,\ (T_2,s)\in\st_2\},
+\]
+is sufficient of parity $\tau_1+\tau_2$. If this parity is zero, the sum
+also contains $\orb O$ or contains \emph{both} $\orb A$ and $\orb C$.
+\end{lemma}
+
+\begin{proof}
+Orbit closure and the parity identity follow from linearity. Fix $s\ne0$.
+An odd relation allows both vectors $T$ outside $\{0,s\}$. An even
+sufficient relation allows at least one of $T=0,s$, since at least one of
+$\orb A,\orb C$ is present.
+
+If both relations are odd, the two allowed vectors outside $\{0,s\}$ sum
+to $s$ when distinct and to $0$ when equal. Thus the sum contains both
+$\orb A$ and $\orb C$. If precisely one relation is odd, adding $0$ or $s$
+to one of its allowed vectors leaves it outside $\{0,s\}$. This gives
+$\orb D$.
+
+Suppose both are even. If both contain $\orb B$, we may instead take
+$s=0$. Equal nonzero child vectors give $\orb O$ and distinct nonzero
+vectors give $\orb B$. Returning to $s\ne0$ also gives at least one of
+$\orb A,\orb C$, proving sufficiency. If one relation lacks $\orb B$,
+it contains both $\orb A$ and $\orb C$. At the fixed nonzero $s$, hold
+the other child's choice in $\{0,s\}$ fixed, and use each of $0,s$ in
+the first child. The sum contains both $\orb A$ and $\orb C$.
+\end{proof}
+
+\begin{lemma}\label{lem:root}
+Every expression has a sufficient boundary relation. If its root is $\J$
+or $\Fj$ and its target sum is zero, its relation contains $\orb O$
+or $\orb B$.
+\end{lemma}
+
+\begin{proof}
+Let $(T,s)$ denote the parent pair and $(T_i,s_i)$ the child pairs.
+The following conditions are exact: any pair of child witnesses meeting
+them gives a parent colouring by concatenation, and restriction recovers
+child witnesses from a parent colouring.
+\begin{equation}\label{eq:rules}
+\begin{array}{c@{\qquad}ccc}
+ \toprule &T&s_1&s_2\\ \midrule
+ \U  &T_1+T_2&s&s\\
+ \J  &T_1+T_2&s+T_2&s+T_1\\
+ \Fj &T_1&s+T_2&T_1\\ \bottomrule
+\end{array}
+\end{equation}
+For instance, at an $\Fj$ node, the second boundary sees the whole
+first boundary but not the outside. Thus its external contribution is
+$T_1$, not $s+T_1$.
+
+We induct on the expression, the leaf having already been handled. For
+$\U$ the parent relation is exactly $\st_1\star\st_2$, so
+Lemma~\ref{lem:add} applies. For the joins, it is convenient to transform
+relations. The involutions
+\[
+ P(T,s)=(T,s+T),\qquad Q(T,s)=(s,T)
+\]
+commute with simultaneous changes of colour coordinates. On the five
+orbits, $P$ interchanges $\orb B,\orb C$, and $Q$ interchanges
+$\orb A,\orb B$; each fixes the other three. In particular these maps
+preserve sufficiency. Denoting by $\st$ the parent relation, the last two
+rows of~\eqref{eq:rules} give, respectively,
+\begin{align*}
+ P(\st)&=P(\st_1)\star P(\st_2) &&(\J),\\
+ Q(\st)&=Q(\st_1)\star\st_2 &&(\Fj).
+\end{align*}
+For $\J$ the transformed child outside vectors are both $s+T_1+T_2$,
+with child first coordinates summing to $T_1+T_2$. For $\Fj$ the child
+pairs on the right are $(s+T_2,T_1)$ and $(T_2,T_1)$, giving sum
+$(s,T_1)=Q(T,s)$. Both identities hold in both directions since the
+transforms are invertible and the rules~\eqref{eq:rules} are exact.
+
+Apply Lemma~\ref{lem:add} in the transformed coordinates and undo the
+appropriate involution. Sufficiency follows. For an even target sum the
+transformed parent contains $\orb O$ or both $\orb A$ and $\orb C$.
+The former is fixed by both involutions. In the latter case, undoing
+$P$ sends $\orb C$ to $\orb B$, and undoing $Q$ sends $\orb A$ to
+$\orb B$. In both joins the actual parent therefore admits a pair with
+$s=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+In each connected component the sum of the disagreement targets is zero.
+A one-vertex component then has target zero and can be coloured
+arbitrarily. Otherwise take its expression from Section~\ref{sec:pieces}.
+The root is $\J$ or $\Fj$, so Lemma~\ref{lem:root} supplies a colouring
+satisfying~\eqref{eq:boundary} with $s=0$. The determinant equation
+counts neighbours of a different colour; converting back to $\ell$
+gives~\eqref{eq:goal}. Different components can reuse the same three
+colours. This proves sufficiency; necessity was noted above.
+\end{proof}
+
+\phead{Recovering the colours}
+Given a binary expression and the disagreement targets, one may keep
+the exact subset of the sixteen pairs $(T,s)$ at each node. For each
+retained pair store a witnessing pair of child states from~\eqref{eq:rules}.
+A traversal from a feasible root pair with $s=0$ recovers the colours
+(the first coordinate at each leaf). There are constantly many tests per
+node and $2n-1$ nodes for an expression on $n$ vertices, so the procedure
+takes $O(n)$ time and space given the expression and targets. If the
+same-colour prescriptions and adjacency lists are supplied instead,
+the disagreement targets can first be computed in $O(n+|E(G)|)$ time;
+the stated bound for the traversal does not include finding the expression.
+
+\phead{Scope}
+The theorem answers the distance-hereditary case of the question
+in~\cite[Section~6]{BS}. It does not give a bound for all classes of
+bounded rank-width. On a class closed under adding pendant vertices,
+the prescribed-parity and all-odd bounds are in fact equivalent:
+attach one new leaf to every vertex prescribed even degree. Feasibility
+makes the resulting order even on each component. In an all-odd colouring
+each new leaf must have its parent's colour, so deleting these leaves
+recovers exactly the original prescriptions. The direct proof above
+constructs the desired colouring without adding vertices.
+
+\clearpage
+\small
+\begin{thebibliography}{9}\setlength{\itemsep}{0.32em}
+\bibitem{BM}
+H.-J. Bandelt and H. M. Mulder, Distance-hereditary graphs,
+\emph{J. Combin. Theory Ser. B} \textbf{41} (1986), 182--208.
+\doi{10.1016/0095-8956(86)90043-2}.
+\bibitem{BBKM}
+R. Belmonte, J. P. Bravo, N. K\"ohler and H. M\"uller,
+Complexity classification of colouring problems with parity constraints,
+preprint (2026), \arxiv{2607.16879}.
+\bibitem{BHKM}
+R. Belmonte, A. Harutyunyan, N. K\"ohler and N. Melissinos,
+Odd chromatic number of graph classes,
+\emph{J. Graph Theory} \textbf{108} (2025), 722--744.
+\doi{10.1002/jgt.23200}.
+\bibitem{BS}
+R. Belmonte and I. Sau, On the complexity of finding large odd induced
+subgraphs and odd colorings, \emph{Algorithmica} \textbf{83} (2021),
+2351--2373. \doi{10.1007/s00453-021-00830-x}; \arxiv{2002.06078}.
+\bibitem{GY}
+G. Gutin and A. Yeo, Perfect forests in graphs and their extensions,
+\emph{J. Graph Theory} \textbf{101} (2022), 572--592.
+\doi{10.1002/jgt.22841}.
+\bibitem{HKTB}
+M. Hossain, S. Kumar, V. Tripathi and M. G. A. H. Baig,
+Odd chromatic number of graph classes: bounds and structural results,
+preprint (2026), \arxiv{2611.29332}.
+\bibitem{Liu}
+X. Liu, An exact bound for partitions into odd induced subgraphs,
+preprint (2026), \arxiv{2612.43623}.
+\bibitem{Scott}
+A. D. Scott, On induced subgraphs with all degrees odd,
+\emph{Graphs Combin.} \textbf{17} (2001), 539--553.
+\doi{10.1007/s003730170028}.
+\end{thebibliography}
+\normalsize
+\section*{AI assistance statement}
+OpenAI's GPT-6.2 Astra agents assisted with the mathematical exploration
+and the development of the proof, carried out separate internal proof
+reviews and computational tests, and helped write and edit this manuscript.
+An earlier internal computation had already established the same theorem by
+closing a finite system of 65 profiles. The five-orbit argument given here
+is a separate reconstruction that does not depend on running that computation.
+These internal checks are not external peer review. The working byline
+and final disclosure are subject to the author's approval and the
+requirements of the intended venue.
+\end{document}
